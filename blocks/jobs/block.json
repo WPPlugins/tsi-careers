@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "tsi-careers/jobs",
+	"title": "TSI Careers",
+	"category": "widgets",
+	"icon": "businessperson",
+	"description": "Shows your open positions and the application form.",
+	"keywords": [ "careers", "jobs", "hiring", "vacancies", "application" ],
+	"textdomain": "tsi-careers",
+	"attributes": {
+		"type": { "type": "string", "default": "all" },
+		"maxWidth": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false },
+	"editorScript": "file:./index.js"
+}

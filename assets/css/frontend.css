@@ -1,0 +1,192 @@
+/* TSI Careers: front end. Brand colours are set from the plugin settings. */
+
+.tsicar-wrap {
+	--tsicar-primary: #5d4fff;
+	--tsicar-hover: #4a3ed6;
+	--tsicar-rgb: 93, 79, 255;
+	--tsicar-hover-rgb: 74, 62, 214;
+	--tsicar-on-primary: #ffffff;
+	--tsicar-ink: #1a1a2e;
+	--tsicar-text: #4b5563;
+	--tsicar-muted: #6b7280;
+	--tsicar-line: #e2e8f0;
+	--tsicar-soft: #f5f7fa;
+	--tsicar-error: #b42318;
+	--tsicar-ok: #067647;
+
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: 24px 16px;
+	color: var(--tsicar-ink);
+	line-height: 1.55;
+	font-family: inherit;
+	box-sizing: border-box;
+}
+.tsicar-wrap *,
+.tsicar-wrap *::before,
+.tsicar-wrap *::after { box-sizing: border-box; }
+.tsicar-wrap [hidden] { display: none !important; }
+.tsicar-wrap .tsicar-intro,
+.tsicar-wrap .tsicar-card__head { height: auto; min-height: 0; }
+
+.tsicar-icon { flex: none; }
+.tsicar-sr {
+	position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+	overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Intro ---------- */
+.tsicar-intro { text-align: center; margin-bottom: 28px; }
+.tsicar-logo { margin-bottom: 14px; }
+.tsicar-logo-img { display: inline-block; max-height: 64px; width: auto; height: auto; }
+.tsicar-wrap .tsicar-title { margin: 0 0 10px; font-size: 1.75rem; line-height: 1.25; color: var(--tsicar-ink); }
+.tsicar-wrap .tsicar-subtitle { margin: 0 auto; max-width: 40rem; color: var(--tsicar-text); }
+.tsicar-wrap .tsicar-notice {
+	display: inline-flex; align-items: center; gap: 8px; margin: 16px 0 0; padding: 8px 16px;
+	border-radius: 99px; font-size: .875rem;
+	background: rgba(var(--tsicar-rgb), .09); color: var(--tsicar-ink);
+}
+.tsicar-notice .tsicar-icon { color: var(--tsicar-primary); }
+
+/* ---------- Filters ---------- */
+.tsicar-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+.tsicar-wrap .tsicar-filter {
+	padding: 9px 20px; border: 1px solid var(--tsicar-line); border-radius: 99px;
+	background: #fff; color: var(--tsicar-text); font: inherit; font-size: .875rem; font-weight: 500;
+	cursor: pointer; transition: border-color .15s, color .15s, background-color .15s;
+}
+.tsicar-wrap .tsicar-filter:hover { border-color: var(--tsicar-primary); color: var(--tsicar-ink); }
+.tsicar-wrap .tsicar-filter.is-active {
+	background: var(--tsicar-primary); border-color: var(--tsicar-primary); color: var(--tsicar-on-primary);
+}
+
+/* ---------- Job cards ---------- */
+.tsicar-jobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-bottom: 36px; }
+.tsicar-wrap .tsicar-empty { grid-column: 1 / -1; margin: 0; padding: 28px; text-align: center; color: var(--tsicar-text); }
+
+.tsicar-job {
+	display: flex; flex-direction: column; padding: 22px; background: #fff;
+	border: 1px solid var(--tsicar-line); border-radius: 14px;
+}
+.tsicar-job__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tsicar-tag {
+	display: inline-block; padding: 3px 11px; border-radius: 99px; font-size: .75rem; font-weight: 600;
+	background: rgba(var(--tsicar-rgb), .1); color: var(--tsicar-ink);
+}
+.tsicar-tag--freelance { background: rgba(15, 156, 146, .13); }
+.tsicar-tag--remote { background: var(--tsicar-soft); color: var(--tsicar-text); }
+
+.tsicar-wrap .tsicar-job__title { margin: 0 0 4px; font-size: 1.125rem; line-height: 1.3; color: var(--tsicar-ink); }
+.tsicar-wrap .tsicar-job__dept { margin: 0 0 8px; font-size: .8125rem; font-weight: 600; color: var(--tsicar-muted); }
+.tsicar-wrap .tsicar-job__excerpt { margin: 0 0 12px; flex-grow: 1; font-size: .9rem; color: var(--tsicar-text); }
+
+.tsicar-job__meta { display: flex; flex-direction: column; gap: 5px; margin: 0 0 14px; padding: 0; list-style: none; }
+.tsicar-job__meta li { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .8125rem; color: var(--tsicar-text); }
+.tsicar-job__meta .tsicar-icon { color: var(--tsicar-muted); }
+
+.tsicar-wrap .tsicar-link-btn {
+	align-self: flex-start; margin: 0 0 12px; padding: 0; border: 0; background: none;
+	font: inherit; font-size: .8125rem; font-weight: 600; color: var(--tsicar-ink);
+	text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.tsicar-job__desc { margin-bottom: 12px; padding: 12px 14px; border-radius: 10px; background: var(--tsicar-soft); font-size: .875rem; color: var(--tsicar-text); }
+.tsicar-job__desc > :first-child { margin-top: 0; }
+.tsicar-job__desc > :last-child { margin-bottom: 0; }
+.tsicar-job__apply { margin-top: auto; }
+
+/* ---------- Buttons ---------- */
+.tsicar-wrap .tsicar-btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+	padding: 11px 22px; border: 0; border-radius: 10px;
+	font: inherit; font-size: .9rem; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer;
+	transition: background-color .15s;
+}
+.tsicar-wrap .tsicar-btn--primary { background: var(--tsicar-primary); color: var(--tsicar-on-primary); }
+.tsicar-wrap .tsicar-btn--primary:hover { background: var(--tsicar-hover); color: var(--tsicar-on-primary); }
+.tsicar-wrap .tsicar-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+/* ---------- Form card ---------- */
+.tsicar-card { background: #fff; border: 1px solid var(--tsicar-line); border-radius: 16px; overflow: hidden; }
+.tsicar-card__head { padding: 20px 26px; background: var(--tsicar-primary); color: var(--tsicar-on-primary); }
+.tsicar-wrap .tsicar-card__title { margin: 0; font-size: 1.125rem; color: inherit; }
+.tsicar-wrap .tsicar-card__sub { margin: 4px 0 0; font-size: .8125rem; color: inherit; opacity: .9; }
+
+.tsicar-panel { padding: 26px; }
+.tsicar-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+.tsicar-field { display: flex; flex-direction: column; min-width: 0; }
+.tsicar-panel > .tsicar-field { margin-bottom: 18px; }
+.tsicar-field--full { grid-column: 1 / -1; }
+@media (max-width: 640px) { .tsicar-fields { grid-template-columns: 1fr; } }
+
+.tsicar-wrap .tsicar-label { margin-bottom: 6px; font-size: .875rem; font-weight: 600; color: var(--tsicar-ink); }
+.tsicar-req { color: var(--tsicar-error); }
+.tsicar-wrap .tsicar-input {
+	width: 100%; padding: 11px 14px; border: 1px solid #cbd5e1; border-radius: 10px;
+	background: #fff; color: var(--tsicar-ink); font: inherit; font-size: .9375rem; line-height: 1.4;
+}
+.tsicar-wrap textarea.tsicar-input { min-height: 110px; resize: vertical; }
+.tsicar-wrap .tsicar-input::placeholder { color: #8a94a6; }
+.tsicar-wrap .tsicar-input:hover { border-color: var(--tsicar-primary); }
+.tsicar-wrap .tsicar-hint { margin-top: 5px; font-size: .75rem; color: var(--tsicar-muted); }
+
+.tsicar-wrap .tsicar-section-title { margin: 8px 0 4px; font-size: 1rem; color: var(--tsicar-ink); }
+.tsicar-wrap .tsicar-help { margin: 0 0 12px; font-size: .8125rem; color: var(--tsicar-text); }
+
+/* ---------- Uploads ---------- */
+.tsicar-dropzone {
+	position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
+	padding: 26px 18px; border: 2px dashed #cbd5e1; border-radius: 14px; background: var(--tsicar-soft);
+	text-align: center; color: var(--tsicar-text); cursor: pointer; transition: border-color .15s, background-color .15s;
+}
+.tsicar-dropzone:hover, .tsicar-dropzone.is-dragover { border-color: var(--tsicar-primary); background: rgba(var(--tsicar-rgb), .05); }
+.tsicar-wrap .tsicar-dropzone__text { margin: 0; font-size: .9rem; }
+.tsicar-browse { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; color: var(--tsicar-ink); }
+.tsicar-dropzone .tsicar-icon { width: 26px; height: 26px; color: var(--tsicar-muted); }
+
+.tsicar-wrap .tsicar-file-error { margin: 8px 0 0; font-size: .8125rem; color: var(--tsicar-error); }
+.tsicar-files { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.tsicar-file {
+	display: flex; align-items: center; gap: 12px; margin: 0; padding: 9px 14px;
+	border: 1px solid var(--tsicar-line); border-radius: 10px; background: var(--tsicar-soft);
+}
+.tsicar-file__meta { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.tsicar-file__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .875rem; font-weight: 500; }
+.tsicar-file__size { font-size: .75rem; color: var(--tsicar-muted); }
+.tsicar-wrap .tsicar-file__remove {
+	padding: 2px 9px; border: 0; border-radius: 8px; background: transparent;
+	color: var(--tsicar-muted); font: inherit; font-size: 1.25rem; line-height: 1; cursor: pointer;
+}
+.tsicar-wrap .tsicar-file__remove:hover { background: #fff; color: var(--tsicar-error); }
+
+/* ---------- Consent, alerts, actions ---------- */
+.tsicar-consent { margin-top: 20px; }
+.tsicar-consent label { display: flex; align-items: flex-start; gap: 10px; font-size: .875rem; color: var(--tsicar-text); }
+.tsicar-consent input { flex: none; margin-top: .25em; }
+.tsicar-consent a { color: var(--tsicar-ink); }
+
+.tsicar-wrap .tsicar-alert {
+	margin: 22px 26px 0; padding: 12px 16px; border: 1px solid rgba(180, 35, 24, .3); border-radius: 10px;
+	background: rgba(180, 35, 24, .07); color: var(--tsicar-error); font-size: .875rem;
+}
+.tsicar-actions { display: flex; justify-content: flex-end; padding: 16px 26px; border-top: 1px solid var(--tsicar-line); background: var(--tsicar-soft); }
+
+/* Honeypot: off-screen instead of display:none so simple bots still fill it. */
+.tsicar-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- Success ---------- */
+.tsicar-success { padding: 56px 28px; text-align: center; }
+.tsicar-success:focus { outline: none; }
+.tsicar-success__icon {
+	display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 0 auto 18px;
+	border-radius: 50%; background: rgba(6, 118, 71, .12); color: var(--tsicar-ok);
+}
+.tsicar-success__icon .tsicar-icon { width: 30px; height: 30px; }
+.tsicar-wrap .tsicar-success__title { margin: 0 0 8px; font-size: 1.375rem; color: var(--tsicar-ink); }
+.tsicar-wrap .tsicar-success__text { max-width: 28rem; margin: 0 auto 24px; color: var(--tsicar-text); }
+
+/* ---------- Focus and motion ---------- */
+.tsicar-wrap :focus-visible { outline: 2px solid var(--tsicar-primary); outline-offset: 2px; }
+.tsicar-wrap .tsicar-input:focus { border-color: var(--tsicar-primary); box-shadow: 0 0 0 3px rgba(var(--tsicar-rgb), .22); outline: none; }
+@media (prefers-reduced-motion: reduce) {
+	.tsicar-wrap * { transition: none !important; scroll-behavior: auto !important; }
+}
